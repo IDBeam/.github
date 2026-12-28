@@ -1,4 +1,9 @@
+
+
 <div align="center">
+
+<img src="https://www.idbeam.app/branding/logo.png" width="280" alt="IDBeam">
+  
 
 # IDBeam
 
@@ -15,6 +20,8 @@ Approve `sudo` prompts and unlock your desktop using your Android phone’s fing
 ## Overview
 
 **IDBeam** bridges your Android device’s hardware-backed biometrics with your PC’s authentication stack. Whenever your computer requests authentication—such as running `sudo` in the terminal or unlocking your session—IDBeam sends a cryptographic challenge over local Bluetooth to your paired Android phone. Tap your fingerprint to approve, and you’re in.
+
+<img src="https://www.idbeam.app/branding/desktop.png" width="640" alt="The IDBeam desktop app">
 
 ## Features
 
