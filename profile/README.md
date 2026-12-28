@@ -1,100 +1,81 @@
 <div align="center">
 
-<!-- Replace with your actual banner or logo URL -->
-<a href="https://www.idbeam.app/">
-  <img src="https://raw.githubusercontent.com/IDBeam/.github/main/assets/banner.png" alt="IDBeam Banner" width="100%" />
-</a>
-
 # IDBeam
 
-### [Your one-line tagline — e.g., Fast, secure digital identity & verification for modern apps]
+**Your phone is your PC’s biometric key.**
 
-<p align="center">
-  <a href="https://www.idbeam.app/">
-    <img src="https://img.shields.io/badge/Website-idbeam.app-0F172A?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website" />
-  </a>
-  <a href="https://github.com/IDBeam">
-    <img src="https://img.shields.io/badge/GitHub-IDBeam-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-  </a>
-  <a href="https://www.idbeam.app/docs">
-    <img src="https://img.shields.io/badge/Docs-Read%20the%20Docs-2563EB?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Docs" />
-  </a>
-  <a href="mailto:hello@idbeam.app">
-    <img src="https://img.shields.io/badge/Contact-hello%40idbeam.app-10B981?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
-  </a>
-</p>
+Approve `sudo` prompts and unlock your desktop using your Android phone’s fingerprint or face sensor over Bluetooth—no passwords, no cables, no cloud.
+
+[Website](https://www.idbeam.app/) · [PC Tool](https://github.com/IDBeam/idbeam) · [Core Protocol](https://github.com/IDBeam/idbeam/core) · [Android App](https://github.com/IDBeam/idbeam-android/) · [Support](mailto:support@idbeam.app)
 
 </div>
 
 ---
 
-## 👋 About IDBeam
+## Overview
 
-**[IDBeam](https://www.idbeam.app/)** is [brief 2–3 sentence overview of what IDBeam does, who it is built for, and the core problem it solves].
+**IDBeam** bridges your Android device’s hardware-backed biometrics with your PC’s authentication stack. Whenever your computer requests authentication—such as running `sudo` in the terminal or unlocking your session—IDBeam sends a cryptographic challenge over local Bluetooth to your paired Android phone. Tap your fingerprint to approve, and you’re in.
 
-* 🚀 **Mission:** [What you are building toward]
-* 🌐 **Live Platform:** [idbeam.app](https://www.idbeam.app/)
-* 📖 **Documentation:** [docs.idbeam.app](https://www.idbeam.app/) *(update link if hosted on a subdomain)*
-* 💬 **Community & Support:** [Discord / X / LinkedIn link]
+## Features
 
----
-
-## ✨ What We Build
-
-| Product / Module | Description | Status |
-| :--- | :--- | :---: |
-| **[Core Platform / App](https://www.idbeam.app/)** | [Short description of your main web/mobile app] | 🟢 Live |
-| **[SDK / API](https://github.com/IDBeam)** | [Developer SDKs, REST/GraphQL APIs, or CLI tools] | 🚧 Active |
-| **[Open-Source Tools](https://github.com/IDBeam)** | [Libraries, templates, or integrations] | 🟢 Open Source |
+- **Biometric `sudo` & Desktop Unlock:** Authenticate terminal commands and system prompts with a single touch on your phone.
+- **Local-First over Bluetooth:** Communication stays strictly between your phone and PC—zero cloud servers, zero internet dependency.
+- **Hardware-Backed Security:** Challenges are signed on-device using Android’s `BiometricPrompt` and hardware-backed keystore.
+- **Encrypted Pairing:** Mutually authenticated device binding prevents unauthorized devices from approving requests.
+- **Lightweight PC Daemon:** Minimal background footprint designed to stay out of your way until needed.
 
 ---
 
-## 📌 Featured Repositories
+## Project Ecosystem
 
-> Update the links below with your top pinned repositories.
+IDBeam is split into three core components:
 
-* **[`IDBeam/repo-1`](https://github.com/IDBeam)** — [One-line description of your flagship repository]
-* **[`IDBeam/repo-2`](https://github.com/IDBeam)** — [One-line description of your SDK, API, or frontend]
-* **[`IDBeam/repo-3`](https://github.com/IDBeam)** — [One-line description of your docs, examples, or starter kit]
-
----
-
-## 🛠️ Tech Stack
-
-<p align="left">
-  <!-- Remove or swap badges to match your actual stack -->
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js" />
-  <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React" />
-  <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js" />
-  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
-</p>
+| Component | Description | Repository |
+| :--- | :--- | :--- |
+| **PC Tool** | Desktop daemon, CLI, and system authentication integration (PAM / OS bridge) | [IDBeam/idbeam](https://github.com/IDBeam/idbeam) |
+| **Core Protocol** | Shared cryptographic handshake, framing, and challenge-response protocol | [IDBeam/idbeam/core](https://github.com/IDBeam/idbeam/core) |
+| **Android App** | Mobile companion app handling Bluetooth pairing and `BiometricPrompt` approvals | [IDBeam/idbeam-android](https://github.com/IDBeam/idbeam-android/) |
 
 ---
 
-## 🤝 Contributing
+## How It Works
 
-We welcome contributions, bug reports, and feature requests from the community:
-
-1. Check open issues across our [repositories](https://github.com/IDBeam).
-2. Fork the repository and create a feature branch (`git checkout -b feat/your-feature`).
-3. Open a Pull Request with a clear summary of your changes.
-
-For security disclosures, please email **[security@idbeam.app](mailto:security@idbeam.app)** instead of opening a public issue.
+1. **Request Triggered:** You run `sudo` or wake your PC’s lock screen.
+2. **Challenge Sent:** The IDBeam PC service generates a one-time cryptographic challenge and sends it to your paired phone over Bluetooth.
+3. **Biometric Verification:** The IDBeam Android app prompts you to verify your identity using your fingerprint or face sensor.
+4. **Signed Approval:** Your phone signs the challenge and beams the verification back to your PC.
+5. **Access Granted:** The PC verifies the signature against your paired public key and completes authentication.
 
 ---
 
-## 📊 GitHub Overview
+## Getting Started
 
-<!-- Note: Works best for personal profiles. For organizations, remove this block or replace with pinned repo cards. -->
-<div align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=IDBeam&show_icons=true&theme=tokyonight&hide_border=true" alt="IDBeam GitHub Stats" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=IDBeam&layout=compact&theme=tokyonight&hide_border=true" alt="Top Languages" />
-</div>
+1. **Install the PC Tool:** Download the latest release or build from source in [IDBeam/idbeam](https://github.com/IDBeam/idbeam).
+2. **Install the Android App:** Get the companion app from [IDBeam/idbeam-android](https://github.com/IDBeam/idbeam-android/) or via [idbeam.app](https://www.idbeam.app/).
+3. **Pair Your Devices:** Run the IDBeam pairing command on your PC and pair your phone over Bluetooth.
+4. **Enable Authentication:** Follow the platform setup guide on [idbeam.app](https://www.idbeam.app/) to hook IDBeam into PAM / desktop login.
+5. **Test It:** Open a new terminal and run `sudo -v`—your phone will prompt for biometric approval.
+
+> **Note:** Always keep a standard password fallback configured in your PAM stack so you never lock yourself out if your phone is unavailable or out of battery.
 
 ---
 
-<div align="center">
-  <sub>Built with ❤️ by <a href="https://www.idbeam.app/">IDBeam</a> · <a href="https://github.com/IDBeam">GitHub</a></sub>
-</div>
+## Security & Privacy
+
+- **No Cloud, No Telemetry:** IDBeam operates entirely over local Bluetooth between your devices.
+- **No Biometrics Leave Your Phone:** Fingerprint and face verification happens exclusively inside Android’s secure hardware enclave; only a signed cryptographic response is sent to your PC.
+- **Reporting Vulnerabilities:** If you discover a security issue, please email **support@idbeam.app** directly instead of opening a public issue.
+
+---
+
+## Support & Links
+
+- **Website & Docs:** [https://www.idbeam.app/](https://www.idbeam.app/)
+- **Support Email:** [support@idbeam.app](mailto:support@idbeam.app)
+- **Bug Reports & Feature Requests:** Open an issue in the relevant repository ([PC Tool](https://github.com/IDBeam/idbeam/issues) | [Android App](https://github.com/IDBeam/idbeam-android/issues))
+
+---
+
+## License
+
+See the `LICENSE` file in this repository for details.
